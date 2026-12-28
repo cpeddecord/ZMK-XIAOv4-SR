@@ -1,0 +1,55 @@
+/*
+ * ZMK variant of the Makerdiary nRF52840 MDK USB Dongle.
+ *
+ * Zephyr's stock partitions target the Nordic nRF5 bootloader. The dongle ships
+ * with a UF2 bootloader and no SoftDevice, so use the maker's memory map:
+ * https://github.com/makerdiary/nrf52840-mdk-usb-dongle/blob/main/docs/programming/uf2boot.md
+ *
+ *   0x00000000  Master Boot Record    (4 kB)
+ *   0x00001000  Application           (940 kB)
+ *   0x000ec000  Settings storage      (32 kB)
+ *   0x000f4000  UF2 bootloader + its settings (48 kB)
+ */
+
+#include <../boards/makerdiary/nrf52840_mdk_usb_dongle/nrf52840_mdk_usb_dongle.dts>
+#include <common/nordic/nrf52840_uf2_boot_mode.dtsi>
+
+/delete-node/ &boot_partition;
+/delete-node/ &slot0_partition;
+/delete-node/ &slot1_partition;
+/delete-node/ &storage_partition;
+/delete-node/ &scratch_partition;
+
+/ {
+	chosen {
+		zephyr,code-partition = &code_partition;
+	};
+};
+
+&flash0 {
+	partitions {
+		mbr_partition: partition@0 {
+			label = "MBR";
+			read-only;
+			reg = <0x00000000 0x00001000>;
+		};
+
+		code_partition: partition@1000 {
+			label = "Application";
+			reg = <0x00001000 0x000eb000>;
+		};
+
+		storage_partition: partition@ec000 {
+			label = "Storage";
+			reg = <0x000ec000 0x00008000>;
+		};
+
+		boot_partition: partition@f4000 {
+			label = "UF2";
+			read-only;
+			reg = <0x000f4000 0x0000c000>;
+		};
+	};
+};
+
+&uart0 { status = "disabled"; };

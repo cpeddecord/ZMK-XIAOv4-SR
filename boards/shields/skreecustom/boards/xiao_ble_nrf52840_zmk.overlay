@@ -103,3 +103,8 @@ led_strip: ws2812@0 {
 		zmk,underglow = &led_strip;
 	};
 };
+
+/* Matrix row 4 is wired to P0.09, which is an NFC antenna pin by default. */
+&uicr {
+	nfct-pins-as-gpios;
+};

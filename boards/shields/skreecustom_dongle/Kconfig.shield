@@ -1,0 +1,2 @@
+config SHIELD_SKREECUSTOM_DONGLE
+    def_bool $(shields_list_contains,skreecustom_dongle)

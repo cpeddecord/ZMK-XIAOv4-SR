@@ -3,20 +3,12 @@ manifest:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
     # Additional modules containing boards/shields/custom code can be listed here as well
-    # See https://docs.zephyrproject.org/3.2.0/develop/west/manifest.html#projects
-    - name: badjeff
-      url-base: https://github.com/badjeff
-    - name: Cyboard-DigitalTailor
-      url-base: https://github.com/Cyboard-DigitalTailor
+    # See https://docs.zephyrproject.org/4.1.0/develop/west/manifest.html#projects
   projects:
     - name: zmk
       remote: zmkfirmware
-      revision: main
+      # ZMK main as of 2026-12-06. When updating, change .github/workflows/blank.yml to match.
+      revision: 603bc3c75759ae59ead26d7e772f91157833a2e8
       import: app/west.yml
-    - name: zmk-pmw3610-driver
-      remote: badjeff
-      revision: main
-#     remote: Cyboard-DigitalTailor
-#     revision: startup_optimization
   self:
     path: config
